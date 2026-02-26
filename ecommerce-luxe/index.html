@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LUXE — Premium Fashion Brands</title>
+    <meta name="description"
+        content="Shop the world's most prestigious fashion brands. Nike, Gucci, Louis Vuitton, Balenciaga and more at LUXE." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- SEARCH OVERLAY -->
+    <div class="search-overlay" id="searchOverlay">
+        <button class="search-close" onclick="toggleSearch()">✕</button>
+        <div class="search-inner">
+            <p class="search-hint">Search LUXE</p>
+            <input type="text" id="searchInput" placeholder="Brand, item, style..." oninput="liveSearch(this.value)" />
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- CART SIDEBAR -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Bag <span id="cartCount">0</span></h3>
+            <button onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="cart-empty">Your bag is empty.</p>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display:none">
+            <div class="cart-total">Total: <strong id="cartTotal">$0</strong></div>
+            <button class="btn-checkout">Checkout</button>
+        </div>
+    </div>
+    <div class="overlay-bg" id="overlayBg" onclick="closeAll()"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo">LUXE</div>
+        <ul class="nav-links">
+            <li><a href="#brands">Brands</a></li>
+            <li><a href="#new">New Arrivals</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#trending">Trending</a></li>
+            <li><a href="#newsletter">VIP</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="icon-btn" onclick="toggleSearch()" title="Search">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                </svg>
+            </button>
+            <button class="icon-btn" title="Wishlist">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+            </button>
+            <button class="icon-btn cart-btn" onclick="toggleCart()" title="Cart">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                </svg>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+        </div>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()">&#9776;</button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <span class="hero-tag">New Season 2025</span>
+            <h1 class="hero-title">Dress Like<br /><em>Royalty</em></h1>
+            <p class="hero-sub">Curated collections from the world's most iconic fashion houses. Exclusive drops,
+                limited editions.</p>
+            <div class="hero-cta">
+                <a href="#new" class="btn-primary">Shop New Arrivals</a>
+                <a href="#brands" class="btn-ghost">Explore Brands</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><strong>50+</strong><span>Luxury Brands</span></div>
+                <div class="stat"><strong>12K+</strong><span>Products</span></div>
+                <div class="stat"><strong>4.9★</strong><span>Avg Rating</span></div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-img-wrap">
+                <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=700&q=80"
+                    alt="Fashion model hero" />
+                <div class="hero-badge">SS25</div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span></span>
+            <p>Scroll</p>
+        </div>
+    </section>
+
+    <!-- BRAND TICKER -->
+    <div class="ticker-wrap" id="brands">
+        <div class="ticker">
+            <span>NIKE</span><span>GUCCI</span><span>LOUIS
+                VUITTON</span><span>BALENCIAGA</span><span>PRADA</span><span>OFF-WHITE</span><span>VERSACE</span><span>DIOR</span><span>FENDI</span><span>BURBERRY</span><span>STONE
+                ISLAND</span><span>RALPH LAUREN</span>
+            <span>NIKE</span><span>GUCCI</span><span>LOUIS
+                VUITTON</span><span>BALENCIAGA</span><span>PRADA</span><span>OFF-WHITE</span><span>VERSACE</span><span>DIOR</span><span>FENDI</span><span>BURBERRY</span><span>STONE
+                ISLAND</span><span>RALPH LAUREN</span>
+        </div>
+    </div>
+
+    <!-- FEATURED BRANDS -->
+    <section class="brands-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Brands</h2>
+                <p>Shop the icons of fashion</p>
+            </div>
+            <div class="brands-grid">
+                <div class="brand-card" onclick="filterByBrand('Nike')">
+                    <div class="brand-img" style="background:linear-gradient(135deg,#111,#333)">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="Nike"
+                            style="width:80px;filter:invert(1)" />
+                    </div>
+                    <h4>Nike</h4>
+                    <p>Sportswear</p>
+                </div>
+                <div class="brand-card" onclick="filterByBrand('Gucci')">
+                    <div class="brand-img" style="background:linear-gradient(135deg,#1a0a00,#4a2c0a)">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/1960s_Gucci_Logo.svg/2560px-1960s_Gucci_Logo.svg.png"
+                            alt="Gucci" style="width:100px;filter:brightness(2) sepia(1) hue-rotate(0deg)" />
+                    </div>
+                    <h4>Gucci</h4>
+                    <p>Italian Luxury</p>
+                </div>
+                <div class="brand-card" onclick="filterByBrand('Balenciaga')">
+                    <div class="brand-img" style="background:linear-gradient(135deg,#000,#1a1a2e)">
+                        <span
+                            style="color:#fff;font-family:'Playfair Display',serif;font-size:1.1rem;letter-spacing:4px">BALENCIAGA</span>
+                    </div>
+                    <h4>Balenciaga</h4>
+                    <p>Avant-Garde</p>
+                </div>
+                <div class="brand-card" onclick="filterByBrand('Prada')">
+                    <div class="brand-img" style="background:linear-gradient(135deg,#0a0a0a,#2d2d2d)">
+                        <span
+                            style="color:#fff;font-family:'Playfair Display',serif;font-size:1.4rem;letter-spacing:6px">PRADA</span>
+                    </div>
+                    <h4>Prada</h4>
+                    <p>Milanese Chic</p>
+                </div>
+                <div class="brand-card" onclick="filterByBrand('Off-White')">
+                    <div class="brand-img" style="background:linear-gradient(135deg,#111,#444)">
+                        <span style="color:#fff;font-size:0.85rem;letter-spacing:3px;font-weight:700">OFF—WHITE™</span>
+                    </div>
+                    <h4>Off-White</h4>
+                    <p>Streetwear Luxury</p>
+                </div>
+                <div class="brand-card" onclick="filterByBrand('Burberry')">
+                    <div class="brand-img" style="background:linear-gradient(135deg,#1a100a,#3d2b1f)">
+                        <span
+                            style="color:#c4a882;font-family:'Playfair Display',serif;font-size:1.1rem;letter-spacing:3px">BURBERRY</span>
+                    </div>
+                    <h4>Burberry</h4>
+                    <p>British Heritage</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="categories-section" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2>Shop by Category</h2>
+                <p>Find your signature look</p>
+            </div>
+            <div class="cat-grid">
+                <div class="cat-card big" onclick="filterByCategory('Men')"
+                    style="background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80')">
+                    <div class="cat-overlay">
+                        <h3>Men</h3><span>2,400+ items</span>
+                    </div>
+                </div>
+                <div class="cat-card" onclick="filterByCategory('Women')"
+                    style="background-image:url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600&q=80')">
+                    <div class="cat-overlay">
+                        <h3>Women</h3><span>3,100+ items</span>
+                    </div>
+                </div>
+                <div class="cat-card" onclick="filterByCategory('Sneakers')"
+                    style="background-image:url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80')">
+                    <div class="cat-overlay">
+                        <h3>Sneakers</h3><span>980+ items</span>
+                    </div>
+                </div>
+                <div class="cat-card" onclick="filterByCategory('Bags')"
+                    style="background-image:url('https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80')">
+                    <div class="cat-overlay">
+                        <h3>Bags</h3><span>640+ items</span>
+                    </div>
+                </div>
+                <div class="cat-card" onclick="filterByCategory('Accessories')"
+                    style="background-image:url('https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600&q=80')">
+                    <div class="cat-overlay">
+                        <h3>Accessories</h3><span>1,200+ items</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW ARRIVALS -->
+    <section class="products-section" id="new">
+        <div class="container">
+            <div class="section-header">
+                <h2>New Arrivals</h2>
+                <p>Fresh drops every week</p>
+            </div>
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="Men">Men</button>
+                <button class="filter-btn" data-filter="Women">Women</button>
+                <button class="filter-btn" data-filter="Sneakers">Sneakers</button>
+                <button class="filter-btn" data-filter="Bags">Bags</button>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+            <div style="text-align:center;margin-top:3rem">
+                <button class="btn-outline" onclick="loadMore()">Load More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRENDING -->
+    <section class="trending-section" id="trending">
+        <div class="container">
+            <div class="section-header">
+                <h2>Trending Now</h2>
+                <p>What the world is wearing</p>
+            </div>
+            <div class="trending-grid" id="trendingGrid"></div>
+        </div>
+    </section>
+
+    <!-- PROMO BANNER -->
+    <section class="promo-banner">
+        <div class="promo-content">
+            <span class="promo-tag">Limited Time</span>
+            <h2>Summer Sale — Up to <em>40% Off</em></h2>
+            <p>On selected items from Nike, Gucci, Prada, Balenciaga and more.</p>
+            <a href="#new" class="btn-primary">Shop the Sale</a>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter-section" id="newsletter">
+        <div class="container">
+            <div class="newsletter-box">
+                <div class="nl-text">
+                    <span class="nl-tag">VIP Access</span>
+                    <h2>Join the Inner Circle</h2>
+                    <p>Get early access to exclusive drops, secret sales, and style guides from our fashion editors.</p>
+                </div>
+                <div class="nl-form">
+                    <input type="email" placeholder="Your email address" id="nlEmail" />
+                    <button onclick="subscribeNewsletter()">Join Now</button>
+                    <p class="nl-note">No spam. Unsubscribe anytime.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h2>LUXE</h2>
+                    <p>The home of premium fashion. Curated collections from the world's leading houses.</p>
+                    <div class="socials">
+                        <a href="#" title="Instagram">IG</a>
+                        <a href="#" title="TikTok">TT</a>
+                        <a href="#" title="Pinterest">PT</a>
+                        <a href="#" title="Twitter/X">X</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="#">New Arrivals</a></li>
+                        <li><a href="#">Bestsellers</a></li>
+                        <li><a href="#">Sale</a></li>
+                        <li><a href="#">Gift Cards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Brands</h4>
+                    <ul>
+                        <li><a href="#">Nike</a></li>
+                        <li><a href="#">Gucci</a></li>
+                        <li><a href="#">Balenciaga</a></li>
+                        <li><a href="#">Prada</a></li>
+                        <li><a href="#">Off-White</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Help</h4>
+                    <ul>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">Authenticity</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 LUXE. All rights reserved.</p>
+                <p>Privacy Policy · Terms of Service · Cookie Settings</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PRODUCT MODAL -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+        <div class="modal" id="productModal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div class="modal-img">
+                <img id="modalImg" src="" alt="" />
+            </div>
+            <div class="modal-info">
+                <span id="modalBrand" class="modal-brand"></span>
+                <h2 id="modalName"></h2>
+                <div class="modal-rating" id="modalRating"></div>
+                <p class="modal-price" id="modalPrice"></p>
+                <p class="modal-desc" id="modalDesc"></p>
+                <div class="modal-sizes">
+                    <p>Select Size</p>
+                    <div class="sizes" id="modalSizes"></div>
+                </div>
+                <button class="btn-primary modal-add" onclick="addFromModal()">Add to Bag</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
